@@ -33,7 +33,7 @@ class UserController extends Controller
             'nama'     => 'required|string|max:255',
             'email'    => 'required|email|unique:users,email',
             'jabatan'  => 'required|in:Admin,Karyawan',
-            'password' => 'required|min:8|same:password_confirmation',
+            'password' => 'required|min:4|same:password_confirmation',
         ], [
             'nama.required'     => 'Nama tidak boleh kosong',
             'email.required'    => 'Email tidak boleh kosong',
@@ -73,7 +73,7 @@ class UserController extends Controller
             'nama'     => 'required|string|max:255',
             'email'    => 'required|email|unique:users,email,' . $id,
             'jabatan'  => 'required|in:Admin,Karyawan',
-            'password' => 'nullable|min:8|same:password_confirmation',
+            'password' => 'nullable|min:4|same:password_confirmation',
         ], [
             'nama.required'    => 'Nama tidak boleh kosong',
             'email.required'   => 'Email tidak boleh kosong',

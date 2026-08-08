@@ -17,11 +17,11 @@ class AuthController extends Controller
     {
         $request->validate([
             'email' => 'required',
-            'password' => 'required|min:8',
+            'password' => 'required|min:4',
         ], [
             'email.required' => 'Email Tidak Boleh Kosong',
             'password.required' => 'Password Tidak Boleh Kosong',
-            'password.min' => 'Password Minimal 8 Karakter',
+            'password.min' => 'Password Minimal 4 Karakter',
         ]);
 
         $data = array(

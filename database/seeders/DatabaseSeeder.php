@@ -17,25 +17,25 @@ class DatabaseSeeder extends Seeder
     {
         $admin = User::create([
             'nama'     => 'samsul',
-            'email'    => 'samsul@example.com',
+            'email'    => 'huda@gmail.com',
             'jabatan'  => 'Admin',
-            'password' => Hash::make('12345678'),
+            'password' => Hash::make('1234'),
             'is_tugas' => false,
         ]);
 
         $karyawan1 = User::create([
             'nama'     => 'huda',
-            'email'    => 'huda@example.com',
+            'email'    => 'pegawai@gmail.com',
             'jabatan'  => 'Karyawan',
-            'password' => Hash::make('12345678'),
+            'password' => Hash::make('1234'),
             'is_tugas' => false,
         ]);
 
         $karyawan2 = User::create([
             'nama'     => 'samsul huda',
-            'email'    => 'samsulhuda@example.com',
+            'email'    => 'karyawan@gmail.com',
             'jabatan'  => 'Karyawan',
-            'password' => Hash::make('12345678'),
+            'password' => Hash::make('1234'),
             'is_tugas' => false,
         ]);
 

@@ -122,9 +122,9 @@ Setelah menjalankan seeder database, gunakan akun berikut untuk masuk ke sistem:
 
 | Peran (Role) | Email | Password | Nama |
 | :--- | :--- | :--- | :--- |
-| **Admin** | `samsul@example.com` | `12345678` | samsul |
-| **Karyawan 1** | `huda@example.com` | `12345678` | huda |
-| **Karyawan 2** | `samsulhuda@example.com` | `12345678` | samsul huda |
+| **Admin** | `huda@gmail.com` | `1234` | samsul |
+| **Karyawan 1 (Pegawai)** | `pegawai@gmail.com` | `1234` | huda |
+| **Karyawan 2** | `karyawan@gmail.com` | `1234` | samsul huda |
 
 ---
 
