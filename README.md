@@ -1,58 +1,130 @@
-# 📋 Sistem Informasi Manajemen Tugas Karyawan (M-TUGAS)
+<h1 align="center">📋 Sistem Informasi Manajemen Tugas Karyawan (M-TUGAS)</h1>
 
-Aplikasi **Manajemen Tugas Karyawan (M-TUGAS)** berbasis **Laravel 11** yang dirancang untuk membantu pengawasan, pembagian, pengoperasian, serta pelaporan tugas pekerjaan antar **Admin** dan **Karyawan** secara efisien, terstruktur, dan berbasis peran (*role-based*).
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 11">
+  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
+  <img src="https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
+</p>
 
----
-
-## 🚀 Fitur Utama Sistem
-
-### 1. 🔐 Autentikasi & Keamanan Sistem
-- **Sistem Login & Logout**: Login menggunakan Email dan Password yang terenkripsi (Bcrypt Hash).
-- **Middleware Proteksi (`checkLogin` & `checkRole`)**: Pembatasan hak akses halaman secara terpusat untuk memastikan hanya pengguna yang sah dan berwenang yang dapat membuka fitur tertentu.
-
-### 2. 🛡️ Pemisahan Hak Akses (Role Separation)
-- **Role Admin**:
-  - Pengelolaan penuh Data User (Tambah, Edit, Hapus).
-  - Pembuatan dan penugasan tugas kepada karyawan tertentu.
-  - Pengubahan, pembaruan, dan penghapusan tugas.
-  - Memantau seluruh aktivitas karyawan dan statistik performa tugas.
-- **Role Karyawan**:
-  - Melihat hanya tugas yang ditugaskan kepada dirinya sendiri.
-  - Memperbarui status pengerjaan tugas (`Belum Dikerjakan`, `Sedang Dikerjakan`, `Selesai`).
-  - Mengunggah file lampiran/bukti pengerjaan (Gambar, PDF, ZIP).
-  - Memberikan respon dan tulisan pada kolom komentar/diskusi.
-
-### 3. ⚙️ Otomatisasi Status Penugasan Karyawan (`is_tugas`)
-- Sistem secara otomatis mendeteksi status keaktifan penugasan karyawan.
-- Jika karyawan memiliki setidaknya satu tugas aktif (`Belum Dikerjakan`, `Sedang Dikerjakan`, atau `Revisi`), kolom `is_tugas` pada tabel `users` akan otomatis berubah menjadi `true` (`Sudah Di Tugaskan`).
-- Jika seluruh tugas karyawan telah selesai atau dihapus, kolom `is_tugas` otomatis kembali bernilai `false` (`Bebas Tugas / Available`).
-
-### 4. 📊 Visual UX & Dashboard Interactive
-- **Kartu Statistik Real-time**: Menampilkan jumlah Total User, Karyawan Sibuk, Karyawan Available, Tugas Selesai, dan Tugas Dalam Proses.
-- **Papan Tugas Kanban Board**: Tampilan visual 4 kolom (*Belum Dikerjakan*, *Sedang Dikerjakan*, *Revisi*, *Selesai*) untuk memudahkan pemantauan aliran pengerjaan tugas.
-- **Filter & Search Lanjutan**: Filter tugas berdasarkan Judul, Karyawan Penanggung Jawab, Prioritas (Tinggi, Sedang, Rendah), Status Pengerjaan, dan Rentang Tanggal.
-
-### 5. ⏰ Peringatan Batas Waktu (Deadline Alert)
-Indikator badge warna otomatis berdasarkan waktu deadline:
-- 🔴 **Overdue / Terlewat**: Tugas belum selesai dan telah melewati batas waktu.
-- 🟡 **Mendekati Deadline (< 24 Jam)**: Tugas yang waktu deadline-nya kurang dari 24 jam.
-- 🟢 **Selesai / Tepat Waktu**: Tugas yang berhasil diselesaikan atau masih dalam masa tenggat aman.
-
-### 6. 📁 Upload Lampiran & Kolam Komentar Diskusi
-- **Upload Bukti Pengerjaan**: Dukungan pengunggahan berkas bukti kerja (JPG, PNG, PDF, ZIP, RAR, DOCX) maksimal 10MB per tugas.
-- **Komentar & Catatan Revisi**: Fitur obrolan/diskusi per tugas antara Admin dan Karyawan untuk memperjelas instruksi atau revisi pekerjaan.
-
-### 7. 📄 Ekspor Laporan
-- **Export PDF**: Cetak laporan rekapitulasi penugasan berformat siap cetak.
-- **Export Excel (CSV)**: Unduh data rekapitulasi tugas dalam format CSV/Excel.
+<p align="center">
+  Aplikasi <b>Manajemen Tugas Karyawan (M-TUGAS)</b> berbasis <b>Laravel 11</b> yang dirancang untuk membantu pengawasan, pembagian, pengoperasian, serta pelaporan tugas pekerjaan antar <b>Admin</b> dan <b>Karyawan</b> secara efisien, terstruktur, dan berbasis peran (<i>role-based</i>).
+</p>
 
 ---
 
-## 🗄️ Skema Database
+## ✨ Fitur Utama Sistem
+
+### 🔐 1. Keamanan & Autentikasi Solid
+- **Login & Logout Aman**: Menggunakan sistem autentikasi bawaan yang dienkripsi dengan *Bcrypt Hash*.
+- **Middleware Proteksi (`checkLogin` & `checkRole`)**: Menjamin hanya pengguna dengan hak akses yang tepat yang dapat membuka halaman tertentu.
+
+### 🛡️ 2. Pemisahan Hak Akses (Role-Based)
+- 👑 **Admin**:
+  - Kontrol penuh atas Data Karyawan (CRUD).
+  - Mendelegasikan, mengedit, dan menghapus tugas.
+  - Memantau progres dan performa penyelesaian tugas karyawan.
+- 🧑‍💻 **Karyawan**:
+  - Hanya dapat melihat tugas yang ditugaskan khusus untuk dirinya.
+  - Memperbarui status pekerjaan (`Belum Dikerjakan`, `Sedang Dikerjakan`, `Selesai`).
+  - Melampirkan bukti hasil pekerjaan.
+  - Berdiskusi via kolom komentar.
+
+### 🤖 3. Otomatisasi Status Karyawan (Real-time)
+- Kolom `is_tugas` pada sistem akan mendeteksi beban kerja karyawan secara dinamis:
+  - 🔴 **Sudah Ditugaskan**: Karyawan memiliki minimal satu tugas aktif/revisi.
+  - 🟢 **Available / Bebas Tugas**: Karyawan sedang menganggur (semua tugas selesai).
+
+### 📊 4. Papan Kanban & Dashboard Interaktif
+- **Statistik Cerdas**: Pantau jumlah total pengguna, karyawan sibuk vs *available*, serta tugas selesai vs proses.
+- **Kanban Board**: Drag & Drop atau pantau aliran tugas divisualisasikan dalam 4 pilar (*Belum Dikerjakan, Sedang Dikerjakan, Revisi, Selesai*).
+- **Filter Lanjutan**: Cari berdasarkan Karyawan, Prioritas, Status, dan Rentang Waktu.
+
+### ⏰ 5. Peringatan Batas Waktu (Deadline Alert)
+Dilengkapi dengan sistem indikator warna cerdas:
+- 🔴 **Overdue (Terlewat)**: Tugas belum selesai dan melewati batas waktu.
+- 🟡 **Mendekati Deadline**: Sisa waktu kurang dari 24 jam!
+- 🟢 **Tepat Waktu**: Masih dalam masa aman atau sudah selesai.
+
+### 💬 6. Ruang Diskusi & Lampiran Berkas
+- **Upload Berkas**: Dukungan upload lampiran/bukti (JPG, PNG, PDF, ZIP, RAR, DOCX) hingga 10MB.
+- **Komentar & Catatan Revisi**: Mudahkan komunikasi dua arah antara Admin dan Karyawan tanpa aplikasi pihak ketiga.
+
+### 📄 7. Pelaporan (Export)
+- 🖨️ **Export PDF**: Unduh laporan rekapitulasi siap cetak.
+- 📊 **Export Excel/CSV**: Ekspor rekap data untuk olah data lebih lanjut.
+
+---
+
+## 📸 Tampilan Antarmuka (Screenshots)
+
+*(Tambahkan tangkapan layar antarmuka aplikasi di folder `public/images/` dan perbarui tautan di bawah ini)*
+
+| Dashboard Admin | Kanban Board Karyawan |
+| :---: | :---: |
+| <img src="public/images/dashboard-admin.png" width="400" alt="Dashboard"> | <img src="public/images/kanban-board.png" width="400" alt="Kanban"> |
+
+---
+
+## 🔑 Akun Uji Coba (Demo Credentials)
+
+Gunakan kredensial *dummy* berikut setelah Anda menjalankan seeder:
+
+| Peran (Role) | Email | Password | Nama |
+| :--- | :--- | :--- | :--- |
+| 👑 **Admin** | `huda@gmail.com` | `1234` | samsul |
+| 🧑‍💻 **Pegawai 1** | `pegawai@gmail.com` | `1234` | huda |
+| 🧑‍💻 **Pegawai 2** | `karyawan@gmail.com` | `1234` | samsul huda |
+
+---
+
+## 🚀 Panduan Instalasi (Local Development)
+
+Ikuti langkah-langkah berikut untuk menguji coba aplikasi secara lokal:
+
+### 1. Kloning Repositori & Instalasi Dependensi
+```bash
+git clone https://github.com/username-anda/m-tugas-laravel.git
+cd m-tugas-laravel
+composer install
+npm install && npm run build
+```
+
+### 2. Konfigurasi Environment (`.env`)
+Salin file konfigurasi bawaan dan hasilkan *Application Key*:
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+Sesuaikan koneksi database di file `.env` Anda:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=db_manajemen_tugas
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 3. Migrasi Database & Seeder
+Buat database `db_manajemen_tugas` di MySQL, lalu jalankan perintah:
+```bash
+php artisan migrate:fresh --seed
+```
+*(Jangan lupa juga menjalankan `php artisan storage:link` untuk menampilkan gambar/lampiran dengan benar)*
+
+### 4. Jalankan Aplikasi
+```bash
+php artisan serve
+```
+Buka browser Anda dan akses: **👉 http://127.0.0.1:8000**
+
+---
+
+## 🗄️ Skema Database (ERD)
 
 ```mermaid
 erDiagram
-    USERS ||--o{ TUGAS : "memiliki / mengerjakan"
+    USERS ||--o{ TUGAS : "mengerjakan"
     USERS ||--o{ TUGAS_KOMENTAR : "menulis"
     TUGAS ||--o{ TUGAS_KOMENTAR : "memiliki"
 
@@ -92,64 +164,26 @@ erDiagram
 
 ---
 
-## 🛠️ Struktur Direktori Proyek
+## 📁 Struktur Direktori Penting
 
-- **`app/Http/Controllers/`**:
-  - `AuthController.php` - Penanganan Login & Logout.
-  - `DashboardController.php` - Penghitungan statistik live dan ringkasan tugas.
-  - `UserController.php` - CRUD Pengelolaan Data User (Admin).
-  - `TugasController.php` - CRUD Tugas, Kanban Board, Upload Lampiran, Komentar, dan Export PDF/Excel.
-- **`app/Http/Middleware/`**:
-  - `checkLogin.php` - Proteksi otentikasi sesi.
-  - `CheckRole.php` - Proteksi pembatasan wewenang role (Admin vs Karyawan).
-- **`app/Models/`**:
-  - `User.php` - Model User & logika penentuan `is_tugas`.
-  - `Tugas.php` - Model Tugas & logika penentuan badge `deadlineAlert`.
-  - `TugasKomentar.php` - Model Diskusi Komentar.
-- **`database/migrations/`**:
-  - Migrasi skema tabel `users`, `tugas`, dan `tugas_komentar`.
-- **`resources/views/`**:
-  - `auth/` - Tampilan Halaman Login.
-  - `layouts/` - Master Template App, Header, Sidebar Dinamis, dan Footer.
-  - `admin/user/` - View Index, Create, dan Edit User.
-  - `admin/tugas/` - View Index, Create, Edit, Detail (`show`), Kanban Board, dan Export PDF.
+```text
+├── app/
+│   ├── Http/Controllers/     # Controller (Auth, Dashboard, Tugas, User)
+│   ├── Http/Middleware/      # Middleware (checkLogin, CheckRole)
+│   └── Models/               # Model Database (User, Tugas, TugasKomentar)
+├── database/
+│   ├── migrations/           # Skema tabel
+│   └── seeders/              # Data dummy (Admin & Karyawan)
+├── resources/
+│   └── views/
+│       ├── auth/             # Antarmuka Login
+│       ├── layouts/          # Template Utama & Sidebar
+│       ├── admin/tugas/      # Halaman Manajemen Tugas & Kanban
+│       └── admin/user/       # Halaman Kelola Karyawan
+└── routes/
+    └── web.php               # Konfigurasi Routing
+```
 
 ---
 
-## 🔑 Data Pengguna Default (Seeder)
-
-Setelah menjalankan seeder database, gunakan akun berikut untuk masuk ke sistem:
-
-| Peran (Role) | Email | Password | Nama |
-| :--- | :--- | :--- | :--- |
-| **Admin** | `huda@gmail.com` | `1234` | samsul |
-| **Karyawan 1 (Pegawai)** | `pegawai@gmail.com` | `1234` | huda |
-| **Karyawan 2** | `karyawan@gmail.com` | `1234` | samsul huda |
-
----
-
-## 💻 Cara Menjalankan Proyek
-
-1. **Konfigurasi Database (.env)**:
-   Pastikan konfigurasi koneksi database di file `.env` sudah sesuai (MySQL):
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=db_manajemen_tugas
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
-
-2. **Jalankan Migrasi & Seeder Database**:
-   ```bash
-   php artisan migrate:fresh --seed
-   ```
-
-3. **Jalankan Server Lokal**:
-   ```bash
-   php artisan serve
-   ```
-
-4. **Akses Aplikasi**:
-   Buka browser dan buka `http://127.0.0.1:8000/login`.
+<p align="center">Dibuat dengan ❤️ menggunakan <b>Laravel 11</b> untuk mempermudah operasional perusahaan Anda.</p>
